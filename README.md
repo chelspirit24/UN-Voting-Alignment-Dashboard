@@ -36,3 +36,7 @@ This dashboard is intended for observational and exploratory purposes only. UN G
 ## Usage
 
 - **View the dashboard:** https://chelspirit24.github.io/UN-Voting-Alignment-Dashboard/
+
+## Development Note
+
+The concept, research framing, and alignment methodology are original; AI-assisted coding tools were used to help implement the data pipeline and frontend interface.
