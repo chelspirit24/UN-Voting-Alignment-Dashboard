@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UN General Assembly Voting Alignment Dashboard (1992–2026)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <span class="eyebrow">United Nations General Assembly · Post-Cold War (1992–2026)</span>
+        <h1>Security &amp; Defense Voting Alignment</h1>
+        <p class="subtitle">
+          Compare how any UN member state votes alongside the United States, China, and Russia across
+          <span id="meta-res-count">879</span> post-Cold War security, defense, peace, and military resolutions.
+        </p>
+      </div>
+      <div class="header-badge" title="Scoring scale used in alignment calculations">
+        <span class="scale-label">Alignment Scale</span>
+        <div class="scale-pills">
+          <span class="pill pill-agree">1.0 Agree</span>
+          <span class="pill pill-partial">0.5 Partial</span>
+          <span class="pill pill-oppose">0.0 Opposed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Controls Card -->
+    <section class="card controls-card" aria-label="Country and time period selection">
+      <div class="controls-grid">
+        <div class="search-block">
+          <label for="country-input" class="field-label">Select or type a country to analyze</label>
+          <div class="combobox-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm7.5 1-3.4-3.4" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input id="country-input" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Type a country name (e.g., Canada, India, Brazil, Japan, UK)..." aria-autocomplete="list"
+              aria-controls="country-suggestions" aria-expanded="false" />
+            <button id="clear-country-btn" type="button" class="clear-btn" aria-label="Clear search"
+              title="Clear search">&times;</button>
+            <ul id="country-suggestions" class="suggestions-list" role="listbox" hidden></ul>
+          </div>
+          <div class="quick-picks" aria-label="Quick country examples">
+            <span class="quick-label">Try:</span>
+            <button type="button" class="chip" data-code="CAN">Canada</button>
+            <button type="button" class="chip" data-code="IND">India</button>
+            <button type="button" class="chip" data-code="BRA">Brazil</button>
+            <button type="button" class="chip" data-code="JPN">Japan</button>
+            <button type="button" class="chip" data-code="DEU">Germany</button>
+            <button type="button" class="chip" data-code="GBR">United Kingdom</button>
+            <button type="button" class="chip" data-code="ZAF">South Africa</button>
+            <button type="button" class="chip" data-code="UKR">Ukraine</button>
+          </div>
+        </div>
+
+        <div class="period-block">
+          <span class="field-label">Time Period</span>
+          <div class="preset-group" role="group" aria-label="Year range presets">
+            <button type="button" class="preset-btn active" data-start="1992" data-end="2026">All (1992–2026)</button>
+            <button type="button" class="preset-btn" data-start="1992" data-end="1999">1990s (1992–1999)</button>
+            <button type="button" class="preset-btn" data-start="2000" data-end="2009">2000s (2000–2009)</button>
+            <button type="button" class="preset-btn" data-start="2010" data-end="2019">2010s (2010–2019)</button>
+            <button type="button" class="preset-btn" data-start="2020" data-end="2026">Recent (2020–2026)</button>
+          </div>
+          <div class="year-selects">
+            <label class="inline-year">
+              <span>From</span>
+              <select id="start-year-select" aria-label="Start year"></select>
+            </label>
+            <span class="year-dash">–</span>
+            <label class="inline-year">
+              <span>To</span>
+              <select id="end-year-select" aria-label="End year"></select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alignment Verdict Banner -->
+    <section id="verdict-banner" class="card verdict-card" aria-live="polite">
+      <div class="verdict-content">
+        <div class="verdict-eyebrow-row">
+          <span class="verdict-tag" id="verdict-tag">Primary Alignment</span>
+        </div>
+        <h2 id="verdict-headline" class="verdict-headline">Loading alignment analysis...</h2>
+        <p id="verdict-detail" class="verdict-detail"></p>
+        <p id="verdict-secondary" class="verdict-secondary" hidden></p>
+      </div>
+      <div class="verdict-stat-box" id="verdict-stat-box">
+        <div class="verdict-pct" id="verdict-pct">--%</div>
+        <div class="verdict-stat-label" id="verdict-stat-label">Average Alignment</div>
+      </div>
+    </section>
+
+    <!-- Great Power Summary Cards -->
+    <section class="gp-cards-grid" id="gp-cards-grid" aria-label="Great Power alignment summary cards"></section>
+
+    <!-- Alignment Trend Charts -->
+    <section class="card chart-section" aria-label="Voting alignment over time">
+      <div class="section-header">
+        <div>
+          <h2 id="chart-title">Voting Alignment Over Time</h2>
+          <p class="section-sub" id="chart-subtitle">
+            Annual average alignment score (0% = Opposed, 100% = Identical Vote) on security &amp; defense resolutions.
+          </p>
+        </div>
+        <div class="chart-controls">
+          <div class="segmented" role="group" aria-label="Chart layout">
+            <button type="button" class="seg-btn active" id="view-combined-btn">Combined</button>
+            <button type="button" class="seg-btn" id="view-panels-btn">3 Panels</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-legend" id="chart-legend" aria-label="Toggle Great Powers on chart"></div>
+      <div class="chart-canvas-wrap" id="chart-container"></div>
+    </section>
+
+    <!-- Resolution-by-Resolution Comparison Explorer -->
+    <section class="card explorer-section" aria-label="Resolution by resolution comparison since 1992">
+      <div class="section-header">
+        <div>
+          <h2>Resolution-by-Resolution Comparison (<span id="explorer-year-range">1992–2026</span>)</h2>
+          <p class="section-sub" id="explorer-subtitle">
+            Inspect every post-Cold War UN General Assembly security &amp; defense resolution to see how similarly or
+            differently
+            <strong id="explorer-country-name">Canada</strong> voted compared to <strong id="explorer-gp-label">the
+              United States</strong>.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item filter-search">
+          <label for="res-search-input">Search resolution title, code, or subject</label>
+          <input id="res-search-input" type="text"
+            placeholder="e.g., nuclear, outer space, disarmament, A/RES/58/36..." />
+        </div>
+        <div class="filter-item">
+          <label for="filter-gp">Compare with</label>
+          <select id="filter-gp">
+            <option value="USA" selected>United States (USA)</option>
+            <option value="CHN">China (CHN)</option>
+            <option value="RUS">Russia (RUS)</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-year">Year</label>
+          <select id="filter-year">
+            <option value="ALL">All Years</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-relation">Similarity</label>
+          <select id="filter-relation">
+            <option value="ALL">All Resolutions</option>
+            <option value="AGREE">Agreed (Same Vote)</option>
+            <option value="PARTIAL">Partially Aligned (Abstain)</option>
+            <option value="OPPOSED">Opposed (Yes vs No)</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-target-vote">Target Vote</label>
+          <select id="filter-target-vote">
+            <option value="ALL">All Votes</option>
+            <option value="Y">Yes</option>
+            <option value="N">No</option>
+            <option value="A">Abstain</option>
+            <option value="X_DOT">Non-Voting / Not Member</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filter-sort">Sort</label>
+          <select id="filter-sort">
+            <option value="NEWEST">Newest First</option>
+            <option value="OLDEST">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="explorer-stats-strip" id="explorer-stats-strip"></div>
+
+      <div class="table-wrap">
+        <table class="res-table">
+          <thead id="res-table-head">
+            <tr>
+              <th class="col-date">Date / Resolution</th>
+              <th class="col-title">Resolution Title &amp; Subject</th>
+              <th class="col-vote">Target</th>
+              <th class="col-vote">USA</th>
+              <th class="col-summary">Similarity</th>
+            </tr>
+          </thead>
+          <tbody id="res-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar" id="pagination-bar">
+        <div class="page-info" id="page-info"></div>
+        <div class="page-controls">
+          <label class="page-size-label">
+            Rows:
+            <select id="page-size-select">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <button type="button" class="btn-secondary btn-sm" id="prev-page-btn">&larr; Previous</button>
+          <span class="page-num" id="page-num">Page 1 of 1</span>
+          <button type="button" class="btn-secondary btn-sm" id="next-page-btn">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology Footer -->
+    <footer class="methodology-footer">
+      <div class="card methodology-card">
+        <h3>Methodology &amp; Data Source</h3>
+        <p>
+          Data comes from United Nations General Assembly roll-call voting records (1945–2026), filtered for
+          resolutions whose title, agenda item, or subjects match security and defense keywords
+          (<code>military</code>, <code>arms</code>, <code>defense/defence</code>, <code>security</code>,
+          <code>weapon</code>, <code>nuclear</code>, <code>intervention</code>, <code>missile</code>,
+          <code>peace</code>; excluding <code>food security</code>) from the post-Cold War era (1992–present).
+          Click any resolution row above to inspect the full text metadata, UN vote tally, and link to the official UN
+          Digital Library record.
+        </p>
+
+        <h4>How Voting Alignment Averages Are Calculated</h4>
+        <p>
+          For each resolution where <strong>both</strong> the selected country and a great power cast a substantive vote
+          (<code>Yes</code>, <code>No</code>, or <code>Abstain</code>), the pair receives a per-resolution alignment
+          score: <strong>1.0</strong> for an identical vote (<code>Yes/Yes</code>, <code>No/No</code>, or
+          <code>Abstain/Abstain</code>), <strong>0.5</strong> when one abstained and the other voted Yes or No, and
+          <strong>0.0</strong> when one voted Yes and the other voted No. Non-voting (<code>X</code>) and resolutions
+          prior to UN membership are excluded from both the numerator and denominator.
+        </p>
+        <div class="formula-box" aria-label="Voting alignment average formula">
+          <code>Average Alignment (%) = [ (Agree &times; 1.0 + Partial &times; 0.5 + Opposed &times; 0.0) / Total Shared Substantive Votes ] &times; 100</code>
+        </div>
+        <ul class="methodology-list">
+          <li>
+            <strong>Period Average (Summary Banner &amp; Cards):</strong> Calculated across all shared substantive votes
+            in the selected year range, so every individual resolution carries equal weight rather than averaging yearly
+            scores together.
+          </li>
+          <li>
+            <strong>Annual Average (Trend Chart):</strong> Uses the same formula grouped by calendar year—summing
+            alignment scores for resolutions held in that year and dividing by that year's shared substantive votes.
+          </li>
+          <li>
+            <strong>Primary Alignment:</strong> Highlights the great power with the highest period average (excluding
+            the country itself when viewing the US, China, or Russia), using total shared votes to break ties.
+          </li>
+        </ul>
+
+        <div class="disclaimer-box" role="note" aria-label="Disclaimer">
+          <strong>Disclaimer:</strong> This dashboard is intended for observational and exploratory purposes only.
+          UN General Assembly voting alignment is <em>not</em> a definitive indicator that a country is formally,
+          militarily, or politically aligned with any particular great power. Many UNGA resolutions pass by broad
+          international consensus or reflect regional, multilateral, and issue-specific positions rather than bilateral
+          alliances, and non-binding roll-call votes do not capture defense treaties, trade partnerships, or broader
+          diplomatic relationships.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Tooltip for Charts -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
