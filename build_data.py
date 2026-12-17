@@ -2,7 +2,7 @@
 """Preprocess UN General Assembly roll-call voting data for the interactive dashboard.
 
 Filters resolutions from 2026_02_06_ga_voting.csv using the security & defense
-keyword filter from un_interactive.ipynb and outputs a compact dashboard/data.js
+keyword filter from un_interactive.ipynb and outputs a compact docs/data.js
 file that loads instantaneously in any browser without requiring a backend server.
 """
 
@@ -14,7 +14,7 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
 CSV_PATH = BASE_DIR / "2026_10_15_votes_ga.csv"
-OUTPUT_PATH = BASE_DIR / "dashboard" / "data.js"
+OUTPUT_PATH = BASE_DIR / "docs" / "data.js"
 
 KEYWORDS = r"military|arms|defen[sc]e|security|weapon|nuclear|intervention|missile|peace"
 EXCLUDE_KEYWORDS = r"food[\s-]+security"

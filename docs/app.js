@@ -4,7 +4,7 @@
   const DATA = window.UN_VOTING_DATA;
   if (!DATA) {
     document.body.innerHTML =
-      '<div style="padding:40px;font-family:sans-serif;"><h2>Missing data.js</h2><p>Run <code>python build_data.py</code> to generate <code>dashboard/data.js</code>.</p></div>';
+      '<div style="padding:40px;font-family:sans-serif;"><h2>Missing data.js</h2><p>Run <code>python build_data.py</code> to generate <code>docs/data.js</code>.</p></div>';
     return;
   }
 
