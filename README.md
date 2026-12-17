@@ -10,7 +10,7 @@ An interactive, client-side dashboard for comparing how UN member states vote al
 
 ## Methodology & Data Source
 
-Data comes from United Nations General Assembly roll-call voting records (`1945–2026`), filtered for post-Cold War (`1992–2026`) resolutions whose title, agenda item, or subjects match security and defense keywords (`military`, `arms`, `defense/defence`, `security`, `weapon`, `nuclear`, `intervention`, `missile`, `peace`; excluding `food security`).
+Data comes from United Nations General Assembly roll-call voting records (`1945–2026`), filtered for post-Cold War (`1992–2026`) resolutions whose title, agenda item, or subjects match security and defense keywords (`military`, `arms`, `defense/defence`, `security`, `weapon`, `nuclear`, `intervention`, `missile`, `peace`).
 
 ### Alignment Scoring
 
@@ -35,9 +35,4 @@ This dashboard is intended for observational and exploratory purposes only. UN G
 
 ## Usage
 
-- **View the dashboard:** Open `docs/index.html` in any browser (or serve the `docs/` directory via GitHub Pages). No backend server is required.
-- **Rebuild the dataset:** Place the UN GA voting CSV (`2026_10_15_votes_ga.csv`) in the project root and run:
-  ```bash
-  python3 build_data.py
-  ```
-  This regenerates `docs/data.js` using `pandas`.
+- **View the dashboard:** https://chelspirit24.github.io/UN-Voting-Alignment-Dashboard/
